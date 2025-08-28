@@ -1,0 +1,25 @@
+{
+  "name": "seo-analytics-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "app/client",
+    "app/server"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,green \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm --workspace app/server run dev",
+    "dev:client": "npm --workspace app/client run dev",
+    "build": "npm run build:server && npm run build:client",
+    "build:server": "npm --workspace app/server run build",
+    "build:client": "npm --workspace app/client run build",
+    "lint": "npm --workspace app/client run lint && npm --workspace app/server run lint",
+    "format": "npm --workspace app/client run format && npm --workspace app/server run format",
+    "test": "npm run test:server && npm run test:client",
+    "test:server": "npm --workspace app/server run test",
+    "test:client": "npm --workspace app/client run test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}
